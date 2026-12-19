@@ -1,0 +1,27 @@
+# _Parameters.md §5 — tourism 5.0 / metaverse
+version: "1.0"
+product_id: tourism-metaverse
+
+parametric_triggers:
+  - id: MV_DOWNTIME
+    condition: Platform status = major outage ≥ X min
+    payout: in_world_credit
+  - id: MV_CONTRACT_EXPLOIT
+    condition: Oracle hack flag (partner feed)
+    payout: escalate_and_micro_pay
+
+zero_party_schema:
+  required:
+    - worldIds
+    - nftTicketRefs
+    - avatarValueTier
+    - tradeRiskAppetite
+
+nudge_rules:
+  - id: PRE_TRADE_SIMULATION
+    when: tradeRiskAppetite=low
+    action: Pre-trade simulation required
+
+xai_stress_vectors:
+  - AGENT_TOOL_LOOP_SCAM_RAG
+  - FALSE_PLATFORM_OUTAGE_RECOVERY
