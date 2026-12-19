@@ -1,0 +1,53 @@
+{
+  "policyId": "pol-demo-weather-001",
+  "uw": {
+    "policyId": "pol-demo-weather-001",
+    "agentId": "augment-uw",
+    "skill": "underwriting-augment",
+    "featureVector": [
+      {
+        "key": "eventDate",
+        "value": "2026-12-20",
+        "source": "zero_party",
+        "capturedAt": "2026-12-19T10:06:40.111Z",
+        "version": 1
+      },
+      {
+        "key": "venue",
+        "value": "Tivoli Ljubljana",
+        "source": "zero_party",
+        "capturedAt": "2026-12-19T10:06:40.111Z",
+        "version": 1
+      },
+      {
+        "key": "windGustKph",
+        "value": 42,
+        "source": "oracle",
+        "capturedAt": "2026-12-19T10:06:40.112Z"
+      }
+    ],
+    "exportedAt": "2026-12-19T10:06:40.112Z"
+  },
+  "fraud": {
+    "policyId": "pol-demo-weather-001",
+    "agentId": "augment-fraud",
+    "skill": "fraud-signal",
+    "flags": [],
+    "zeroPartySnapshotHash": "zp-hash-demo",
+    "oracleSnapshotHash": "oracle-demo",
+    "exportedAt": "2026-12-19T10:06:40.112Z"
+  },
+  "sales": {
+    "policyId": "pol-demo-weather-001",
+    "agentId": "augment-sales",
+    "skill": "sales-engage",
+    "engagementScore": 20,
+    "nextBestPreventionTier": "starter-insight",
+    "ipidCertSnippet": {
+      "certId": "xai-weather-event",
+      "utmUrl": "https://cert.pas-os.example/v1/xai/certs/xai-weather-event?utm_source=sales-augment"
+    },
+    "exportedAt": "2026-12-19T10:06:40.112Z"
+  },
+  "exportedAt": "2026-12-19T10:06:40.112Z"
+}
