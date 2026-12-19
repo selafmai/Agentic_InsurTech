@@ -15,6 +15,7 @@
     "dev": "tsx watch src/index.ts",
     "demo:concert": "tsx demos/concert-weather/run-demo.ts",
     "sample-feed": "node --import tsx scripts/sample-dashboard-feed.ts",
+    "xai:gate": "tsx src/xai/run-gate.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts && node --import tsx --test src/orchestrator/agents-runtime/skills/consent-gate.test.ts && node --import tsx --test demos/concert-weather/qr-flow.test.ts && node --import tsx --test src/iot/venue-station-ingest.test.ts && node --import tsx --test test/augmentation-export.test.ts"
   },
@@ -29,7 +30,10 @@
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
+    "@types/jsdom": "^21.1.7",
     "@types/node": "^22.10.2",
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"

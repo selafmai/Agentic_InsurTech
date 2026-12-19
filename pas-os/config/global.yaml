@@ -1,4 +1,4 @@
-# Derived from Project _Parameters.md §1 (global prevention parameters)
+# Mirrors _Parameters.md global keys (gitops source for runtime).
 prevention:
   information_value:
     min_score_to_nudge: 3
@@ -11,6 +11,7 @@ settlement:
 xai:
   cert:
     ttl_days: 365
+  min_pass_rate: 1.0
 consent:
   location_trip_window:
     max_hours: 18

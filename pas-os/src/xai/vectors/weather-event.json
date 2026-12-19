@@ -1,0 +1,5 @@
+{
+  "product": "weather-event",
+  "source": "_Parameters.md §2 XAI stress vectors",
+  "ids": ["ORACLE_LAG", "FALSE_TRIGGER", "CONCURRENT_TRIGGERS"]
+}
