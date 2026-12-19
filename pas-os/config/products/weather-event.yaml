@@ -1,4 +1,6 @@
 # Derived from Project _Parameters.md §2 — weather / event (demo: concert)
+version: "1.0"
+product_id: weather-event
 productId: weather-event
 demo: concert
 

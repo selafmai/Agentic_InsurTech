@@ -1,6 +1,6 @@
 import { resolveProductAgentId } from "../product-registry.js";
 import { advancePhase, withPayload } from "../trace.js";
-import type { AgentResult, AgentStub } from "../types.js";
+import type { AgentStub } from "../types.js";
 
 function productIdFromPayload(payload: Record<string, unknown>): string | undefined {
   if (typeof payload.productId === "string") return payload.productId;

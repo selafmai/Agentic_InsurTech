@@ -1,5 +1,5 @@
 import { advancePhase, withPayload } from "../trace.js";
-import type { AgentResult, AgentStub } from "../types.js";
+import type { AgentStub } from "../types.js";
 
 function triggerIdsFromProduct(handoff: { payload: Record<string, unknown> }): string[] {
   const product = handoff.payload.product;

@@ -8,20 +8,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "npm run build:demo && tsc -p tsconfig.json",
     "build:demo": "npm run build --prefix demo-web",
     "build:all": "npm run build:demo && npm run build",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-<<<<<<< HEAD
     "demo:concert": "tsx demos/concert-weather/run-demo.ts",
     "sample-feed": "node --import tsx scripts/sample-dashboard-feed.ts",
     "xai:gate": "tsx src/xai/run-gate.ts",
+    "xai:stress": "tsx src/xai/cli-stress.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts && node --import tsx --test src/orchestrator/agents-runtime/skills/consent-gate.test.ts && node --import tsx --test demos/concert-weather/qr-flow.test.ts && node --import tsx --test src/iot/venue-station-ingest.test.ts && node --import tsx --test test/augmentation-export.test.ts"
-=======
-    "xai:stress": "tsx src/xai/cli-stress.ts"
->>>>>>> origin/pas-os/xai-cert
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",

@@ -21,6 +21,20 @@ Default port: `PORT` env or `3000`.
 - **products** — coverage modules
 - **demos/concert-weather** — parametric concert demo
 
+## Integration demo UI
+
+```bash
+npm run build:all   # demo-web + API
+npm start           # serves API + static UI at /
+```
+
+Local Vite dev (proxies `/v1` to API on port 3000):
+
+```bash
+npm run dev &          # API
+cd demo-web && npm run dev
+```
+
 ## Scripts
 
 ```bash

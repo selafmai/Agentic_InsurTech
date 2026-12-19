@@ -1,5 +1,5 @@
 import { advancePhase, withPayload } from "../trace.js";
-import type { AgentResult, AgentStub } from "../types.js";
+import type { AgentStub } from "../types.js";
 
 /** Tests, cert, public report (P8). */
 export const xaiAuditor: AgentStub = {

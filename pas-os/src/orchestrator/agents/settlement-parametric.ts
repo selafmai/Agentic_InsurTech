@@ -1,5 +1,5 @@
 import { advancePhase, withPayload } from "../trace.js";
-import type { AgentResult, AgentStub } from "../types.js";
+import type { AgentStub } from "../types.js";
 
 /** Oracle watch, payout, notify (P6). */
 export const settlementParametric: AgentStub = {
