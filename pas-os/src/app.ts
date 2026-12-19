@@ -13,6 +13,7 @@ import { dataCoreRouter } from "./data-core/index.js";
 import { xaiRouter } from "./xai/index.js";
 import { productsRouter } from "./products/index.js";
 import { suptechRouter } from "./suptech/index.js";
+import { iotRouter } from "./iot/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -37,6 +38,7 @@ export function createApp(): express.Application {
         "data-core",
         "products",
         "suptech",
+        "iot",
       ],
     });
   });
@@ -53,6 +55,7 @@ export function createApp(): express.Application {
   app.use("/v1/xai", xaiRouter);
   app.use("/v1/products", productsRouter);
   app.use("/v1/suptech", suptechRouter);
+  app.use("/v1/iot", iotRouter);
 
   const demoStatic = path.join(__dirname, "..", "demo-web", "dist");
   app.use(express.static(demoStatic));
