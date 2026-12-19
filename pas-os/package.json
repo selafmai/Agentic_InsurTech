@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build:demo && tsc -p tsconfig.json",
+    "build": "npm run build:demo && tsc -p tsconfig.json && node scripts/copy-publish-assets.mjs",
     "build:demo": "npm run build --prefix demo-web",
     "build:all": "npm run build:demo && npm run build",
     "start": "node dist/index.js",

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 demo-web/dist/
+public/
 .env
 *.log
 tests/**/*.js

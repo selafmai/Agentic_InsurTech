@@ -1,9 +1,7 @@
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
-
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "../..");
+import { resolveConfigRoot } from "./paths.js";
 
 export type ComparisonOp = "gte" | "gt" | "lte" | "lt" | "eq";
 
@@ -33,9 +31,9 @@ export interface WeatherEventProductConfig {
 }
 
 export function loadWeatherEventConfig(
-  baseDir = repoRoot,
+  configRoot = resolveConfigRoot(),
 ): WeatherEventProductConfig {
-  const path = join(baseDir, "config/products/weather-event.yaml");
+  const path = join(configRoot, "products/weather-event.yaml");
   const raw = readFileSync(path, "utf8");
   return parseYaml(raw) as WeatherEventProductConfig;
 }

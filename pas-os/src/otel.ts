@@ -14,8 +14,15 @@ let sdk: NodeSDK | undefined;
  */
 export function initOtel(): void {
   if (sdk) return;
+  if (process.env.VERCEL === "1" || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return;
+  }
 
-  diag.setLogger(new DiagConsoleLogger(), DiagLogLevel.INFO);
+  try {
+    diag.setLogger(new DiagConsoleLogger(), DiagLogLevel.INFO);
+  } catch {
+    return;
+  }
 
   sdk = new NodeSDK({
     resource: new Resource({
@@ -24,7 +31,12 @@ export function initOtel(): void {
     }),
   });
 
-  sdk.start();
+  try {
+    sdk.start();
+  } catch (err) {
+    console.warn("pas-os: OpenTelemetry init skipped", err);
+    sdk = undefined;
+  }
 }
 
 export async function shutdownOtel(): Promise<void> {

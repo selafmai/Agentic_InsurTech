@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolveConfigRoot } from "./paths.js";
 import { parse as parseYaml } from "yaml";
 import type {
   GlobalConfig,
@@ -33,8 +33,7 @@ async function readYamlFile<T>(filePath: string): Promise<T> {
 
 /** Resolve default config directory adjacent to package root (`pas-os/config`). */
 export function defaultConfigRoot(): string {
-  const here = path.dirname(fileURLToPath(import.meta.url));
-  return path.resolve(here, "../../config");
+  return resolveConfigRoot();
 }
 
 export type LoadPasOsConfigOptions = {

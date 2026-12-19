@@ -1,7 +1,5 @@
 import { createApp } from "./app.js";
-import { initOtel, shutdownOtel } from "./otel.js";
-
-initOtel();
+import { shutdownOtel } from "./otel.js";
 
 const port = Number(process.env.PORT ?? 3000);
 const app = createApp();

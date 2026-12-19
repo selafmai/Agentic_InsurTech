@@ -1,7 +1,9 @@
 import express from "express";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
+import { resolvePublicDir } from "./config/paths.js";
+import { initOtel } from "./otel.js";
 import { errorHandler } from "./lib/errors.js";
 import { consentRouter } from "./routes/consent.js";
 import { enrichmentRouter } from "./routes/enrichment.js";
@@ -18,9 +20,14 @@ import { iotRouter } from "./iot/index.js";
 import { demoRouter } from "./routes/demo.js";
 import { defaultTraceStore } from "./tools/trace-store.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+let appBootstrapped = false;
 
 export function createApp(): express.Application {
+  if (!appBootstrapped) {
+    initOtel();
+    appBootstrapped = true;
+  }
+
   const app = express();
 
   app.use(express.json({ limit: "1mb" }));
@@ -96,13 +103,20 @@ export function createApp(): express.Application {
     });
   });
 
-  const demoStatic = path.join(__dirname, "..", "demo-web", "dist");
-  app.use(express.static(demoStatic));
-  app.get("/", (_req, res, next) => {
-    res.sendFile(path.join(demoStatic, "index.html"), (err) => {
-      if (err) next();
+  const publicDir = resolvePublicDir();
+  if (existsSync(publicDir)) {
+    app.use(express.static(publicDir, { index: false }));
+    app.get("/", (_req, res) => {
+      const indexPath = path.join(publicDir, "index.html");
+      if (existsSync(indexPath)) {
+        res.sendFile(indexPath);
+        return;
+      }
+      res.status(200).type("html").send(
+        "<!DOCTYPE html><html lang=\"en\"><head><title>PAS_os</title></head><body><main><h1>PAS_os API</h1><p>Demo UI build not found. API routes under <code>/v1</code> are available.</p></main></body></html>",
+      );
     });
-  });
+  }
 
   app.use(errorHandler);
 

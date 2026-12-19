@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { resolveConfigRoot } from "./paths.js";
 
 export type GlobalConfig = {
   settlement: { max_latency_seconds: number };
@@ -9,12 +9,7 @@ export type GlobalConfig = {
   xai: { min_pass_rate: number; cert: { ttl_days: number } };
 };
 
-const CONFIG_DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-  "config"
-);
+const CONFIG_DIR = resolveConfigRoot();
 
 let cached: GlobalConfig | null = null;
 
