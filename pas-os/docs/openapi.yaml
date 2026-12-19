@@ -1,0 +1,866 @@
+openapi: 3.1.0
+info:
+  title: PAS_os ICaSS API
+  version: 0.1.0-stub
+  description: |
+    API-first ICaSS surface per PRD §8.3.
+    Stubs return `_stub: true` until orchestrator, data-core, and XAI harness are connected.
+  contact:
+    name: PAS_os / Insur.Cap
+license:
+  name: Proprietary
+
+servers:
+  - url: http://localhost:3000
+    description: Local dev
+  - url: https://api.pas-os.example
+    description: Production (placeholder)
+
+tags:
+  - name: Health
+  - name: ZeroParty
+  - name: Consent
+  - name: Enrichment
+  - name: Prevention
+  - name: Parametric
+  - name: XAI
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Service health
+      operationId: getHealth
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, version]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: pas-os
+                  version:
+                    type: string
+
+  /v1/zero-party:
+    post:
+      tags: [ZeroParty]
+      summary: Capture zero-party declarations
+      operationId: createZeroParty
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ZeroPartyCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZeroPartyRecord"
+    get:
+      tags: [ZeroParty]
+      summary: List declarations for a policy
+      operationId: listZeroParty
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdQuery"
+      responses:
+        "200":
+          description: List
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [policyId, items]
+                properties:
+                  policyId:
+                    type: string
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ZeroPartyRecord"
+                  _stub:
+                    type: boolean
+
+  /v1/zero-party/{declarationId}:
+    get:
+      tags: [ZeroParty]
+      summary: Get declaration by id
+      operationId: getZeroParty
+      parameters:
+        - $ref: "#/components/parameters/DeclarationId"
+      responses:
+        "200":
+          description: Record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZeroPartyRecord"
+    patch:
+      tags: [ZeroParty]
+      summary: Update declarations (new version)
+      operationId: patchZeroParty
+      parameters:
+        - $ref: "#/components/parameters/DeclarationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ZeroPartyPatch"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZeroPartyRecord"
+
+  /v1/consent:
+    post:
+      tags: [Consent]
+      summary: Grant consent scopes
+      operationId: grantConsent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsentGrant"
+      responses:
+        "201":
+          description: Granted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsentRecord"
+    get:
+      tags: [Consent]
+      summary: List consent for a policy
+      operationId: listConsent
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdQuery"
+      responses:
+        "200":
+          description: Active consent view
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  policyId:
+                    type: string
+                  activeScopes:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ConsentScope"
+                  records:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ConsentRecord"
+
+  /v1/consent/revoke:
+    post:
+      tags: [Consent]
+      summary: Revoke consent scopes
+      operationId: revokeConsent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsentRevoke"
+      responses:
+        "200":
+          description: Revoked
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  policyId:
+                    type: string
+                  revokedScopes:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ConsentScope"
+                  status:
+                    type: string
+                  revokedAt:
+                    type: string
+                    format: date-time
+
+  /v1/enrichment:
+    post:
+      tags: [Enrichment]
+      summary: Trigger enrichment; returns insight card (stub synchronous)
+      operationId: triggerEnrichment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnrichmentTrigger"
+      responses:
+        "202":
+          description: Job completed (stub)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnrichmentJob"
+
+  /v1/enrichment/insights/{insightId}:
+    get:
+      tags: [Enrichment]
+      summary: Get insight card
+      operationId: getInsight
+      parameters:
+        - name: insightId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Insight card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightCard"
+
+  /v1/prevention/nudges:
+    post:
+      tags: [Prevention]
+      summary: Queue prevention nudge
+      operationId: sendNudge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NudgeRequest"
+      responses:
+        "202":
+          description: Queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NudgeReceipt"
+
+  /v1/prevention/actions:
+    post:
+      tags: [Prevention]
+      summary: Log prevention action / touchpoint
+      operationId: logPreventionAction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreventionAction"
+      responses:
+        "201":
+          description: Logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreventionActionRecord"
+    get:
+      tags: [Prevention]
+      summary: List actions for policy
+      operationId: listPreventionActions
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdQuery"
+      responses:
+        "200":
+          description: Action log page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  policyId:
+                    type: string
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/PreventionActionRecord"
+
+  /v1/parametric/triggers/{policyId}:
+    get:
+      tags: [Parametric]
+      summary: Trigger arm / evaluation status
+      operationId: getTriggerStatus
+      parameters:
+        - $ref: "#/components/parameters/PolicyIdPath"
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriggerStatus"
+
+  /v1/parametric/payouts:
+    post:
+      tags: [Parametric]
+      summary: Initiate payout after trigger
+      operationId: createPayout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayoutRequest"
+      responses:
+        "202":
+          description: Processing
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PayoutReceipt"
+
+  /v1/parametric/payouts/{payoutId}:
+    get:
+      tags: [Parametric]
+      summary: Payout status
+      operationId: getPayout
+      parameters:
+        - name: payoutId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                  settledAt:
+                    type: string
+                    format: date-time
+
+  /v1/xai/modules:
+    post:
+      tags: [XAI]
+      summary: Register agent module (Plug & Play)
+      operationId: registerXaiModule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/XaiModuleRegister"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XaiModule"
+    get:
+      tags: [XAI]
+      summary: List modules
+      operationId: listXaiModules
+      responses:
+        "200":
+          description: Modules
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/XaiModule"
+
+  /v1/xai/modules/{moduleId}/tests:
+    post:
+      tags: [XAI]
+      summary: Run synthetic or stress suite
+      operationId: runXaiTests
+      parameters:
+        - $ref: "#/components/parameters/ModuleId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/XaiTestRun"
+      responses:
+        "202":
+          description: Run result (stub always passed)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XaiTestRunResult"
+
+  /v1/xai/modules/{moduleId}/cert:
+    get:
+      tags: [XAI]
+      summary: Cert metadata for module
+      operationId: getModuleCert
+      parameters:
+        - $ref: "#/components/parameters/ModuleId"
+      responses:
+        "200":
+          description: Certificate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XaiCertificate"
+
+  /v1/xai/certs/{certId}:
+    get:
+      tags: [XAI]
+      summary: Public certificate page (IPID QR / UTM)
+      operationId: getPublicCert
+      parameters:
+        - name: certId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Public cert payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XaiPublicCertificate"
+
+components:
+  parameters:
+    PolicyIdQuery:
+      name: policyId
+      in: query
+      required: true
+      schema:
+        type: string
+    PolicyIdPath:
+      name: policyId
+      in: path
+      required: true
+      schema:
+        type: string
+    DeclarationId:
+      name: declarationId
+      in: path
+      required: true
+      schema:
+        type: string
+    ModuleId:
+      name: moduleId
+      in: path
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    PreventionPhase:
+      type: string
+      enum: [P1, P2, P3, P4, P5, P6, P7, P8]
+
+    ConsentScope:
+      type: string
+      enum:
+        - enrichment.rag
+        - enrichment.web_search
+        - enrichment.api
+        - iot.venue
+        - iot.trip_window
+        - marketing.partner
+        - payout.instant
+
+    ZeroPartyCreate:
+      type: object
+      required: [policyId, productCode, declarations]
+      properties:
+        policyId:
+          type: string
+        productCode:
+          type: string
+        phase:
+          $ref: "#/components/schemas/PreventionPhase"
+        declarations:
+          type: object
+          additionalProperties: true
+        source:
+          type: string
+          enum: [qr, embed, wallet, api]
+
+    ZeroPartyPatch:
+      type: object
+      properties:
+        declarations:
+          type: object
+          additionalProperties: true
+        phase:
+          $ref: "#/components/schemas/PreventionPhase"
+
+    ZeroPartyRecord:
+      allOf:
+        - $ref: "#/components/schemas/ZeroPartyCreate"
+        - type: object
+          required: [id, version, createdAt, updatedAt]
+          properties:
+            id:
+              type: string
+            version:
+              type: integer
+            createdAt:
+              type: string
+              format: date-time
+            updatedAt:
+              type: string
+              format: date-time
+            _stub:
+              type: boolean
+
+    ConsentGrant:
+      type: object
+      required: [policyId, scopes]
+      properties:
+        policyId:
+          type: string
+        scopes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConsentScope"
+        expiresAt:
+          type: string
+          format: date-time
+        recordedAt:
+          type: string
+          format: date-time
+
+    ConsentRevoke:
+      type: object
+      required: [policyId]
+      properties:
+        policyId:
+          type: string
+        scopes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConsentScope"
+        reason:
+          type: string
+
+    ConsentRecord:
+      type: object
+      properties:
+        id:
+          type: string
+        policyId:
+          type: string
+        scopes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConsentScope"
+        status:
+          type: string
+        grantedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        _stub:
+          type: boolean
+
+    EnrichmentTrigger:
+      type: object
+      required: [policyId]
+      properties:
+        policyId:
+          type: string
+        intent:
+          type: string
+          enum: [prevention_insight, underwriting_signal, fraud_signal]
+        context:
+          type: object
+          additionalProperties: true
+
+    InsightCard:
+      type: object
+      required: [id, policyId, title, summary, provenance, createdAt]
+      properties:
+        id:
+          type: string
+        policyId:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        provenance:
+          type: array
+          items:
+            type: object
+            properties:
+              source:
+                type: string
+              retrievedAt:
+                type: string
+                format: date-time
+              lineageId:
+                type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    EnrichmentJob:
+      type: object
+      properties:
+        jobId:
+          type: string
+        policyId:
+          type: string
+        status:
+          type: string
+        insight:
+          $ref: "#/components/schemas/InsightCard"
+
+    NudgeRequest:
+      type: object
+      required: [policyId, phase, channel, templateId]
+      properties:
+        policyId:
+          type: string
+        phase:
+          $ref: "#/components/schemas/PreventionPhase"
+        channel:
+          type: string
+          enum: [push, sms, email, in_app, wallet]
+        templateId:
+          type: string
+        payload:
+          type: object
+          additionalProperties: true
+
+    NudgeReceipt:
+      type: object
+      properties:
+        nudgeId:
+          type: string
+        status:
+          type: string
+        queuedAt:
+          type: string
+          format: date-time
+
+    PreventionAction:
+      type: object
+      required: [policyId, phase, actionType]
+      properties:
+        policyId:
+          type: string
+        phase:
+          $ref: "#/components/schemas/PreventionPhase"
+        actionType:
+          type: string
+          enum: [nudge_sent, nudge_opened, user_action, replan]
+        detail:
+          type: object
+          additionalProperties: true
+        occurredAt:
+          type: string
+          format: date-time
+
+    PreventionActionRecord:
+      allOf:
+        - $ref: "#/components/schemas/PreventionAction"
+        - type: object
+          properties:
+            id:
+              type: string
+
+    TriggerStatus:
+      type: object
+      properties:
+        policyId:
+          type: string
+        productCode:
+          type: string
+        armed:
+          type: boolean
+        lastEvaluatedAt:
+          type: string
+          format: date-time
+          nullable: true
+        activeTriggers:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+              threshold:
+                type: string
+              oracleSource:
+                type: string
+              fired:
+                type: boolean
+
+    PayoutRequest:
+      type: object
+      required: [policyId, triggerEventId]
+      properties:
+        policyId:
+          type: string
+        triggerEventId:
+          type: string
+        beneficiaryRef:
+          type: string
+
+    PayoutReceipt:
+      type: object
+      properties:
+        payoutId:
+          type: string
+        status:
+          type: string
+        amount:
+          type: object
+          properties:
+            currency:
+              type: string
+            value:
+              type: string
+        estimatedSettlementSeconds:
+          type: integer
+
+    XaiModuleRegister:
+      type: object
+      required: [name, version, graphHash]
+      properties:
+        name:
+          type: string
+        version:
+          type: string
+        graphHash:
+          type: string
+        productCodes:
+          type: array
+          items:
+            type: string
+
+    XaiModule:
+      allOf:
+        - $ref: "#/components/schemas/XaiModuleRegister"
+        - type: object
+          properties:
+            id:
+              type: string
+            status:
+              type: string
+            registeredAt:
+              type: string
+              format: date-time
+            apiKey:
+              type: string
+              description: Issued once at registration in production
+
+    XaiTestRun:
+      type: object
+      properties:
+        suite:
+          type: string
+          enum: [synthetic, stress, full]
+        vectors:
+          type: array
+          items:
+            type: string
+
+    XaiTestRunResult:
+      type: object
+      properties:
+        runId:
+          type: string
+        moduleId:
+          type: string
+        suite:
+          type: string
+        status:
+          type: string
+        reportUrl:
+          type: string
+        completedAt:
+          type: string
+          format: date-time
+
+    XaiCertificate:
+      type: object
+      properties:
+        id:
+          type: string
+        moduleId:
+          type: string
+        moduleName:
+          type: string
+        moduleVersion:
+          type: string
+        graphHash:
+          type: string
+        testSuite:
+          type: string
+        passedAt:
+          type: string
+          format: date-time
+        publicUrl:
+          type: string
+        utm:
+          type: object
+          properties:
+            source:
+              type: string
+            medium:
+              type: string
+            campaign:
+              type: string
+
+    XaiPublicCertificate:
+      allOf:
+        - $ref: "#/components/schemas/XaiCertificate"
+        - type: object
+          properties:
+            ethicalObservability:
+              type: object
+              properties:
+                stepCoverage:
+                  type: boolean
+                flowCoverage:
+                  type: boolean
+                decisionReasonCodes:
+                  type: boolean
+
+    ErrorEnvelope:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
