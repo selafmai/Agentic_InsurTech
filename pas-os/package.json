@@ -12,7 +12,7 @@
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts"
+    "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts && node --import tsx --test src/orchestrator/agents-runtime/skills/consent-gate.test.ts"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",
