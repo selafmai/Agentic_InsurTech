@@ -78,6 +78,64 @@ describe("tool platform", () => {
     expect(spans[0].attributes.policyId).toBe("pol-99");
   });
 
+  it("does not allow oracle-hub to bypass weather consent", async () => {
+    const platform = createToolPlatform();
+    const result = await platform.invoke({
+      toolId: TOOL_IDS.ORACLE_HUB,
+      traceId: "t-bypass",
+      consentScopes: [],
+      params: {
+        feedToolId: TOOL_IDS.WEATHER_ORACLE,
+        feedParams: {
+          lat: 40,
+          lon: -74,
+          windowStart: "2026-08-01T20:00:00Z",
+          windowEnd: "2026-08-01T22:00:00Z",
+        },
+      },
+    });
+    expect(result.ok).toBe(false);
+    expect(result.error?.code).toBe("CONSENT_DENIED");
+  });
+
+  it("scopes trace-store queries to caller trace and policy", async () => {
+    const traceStore = new InMemoryTraceStore();
+    traceStore.append({
+      traceId: "shared-trace",
+      name: "other",
+      startTimeUnixNano: "1",
+      attributes: { policyId: "pol-other", agentId: "a1" },
+    });
+    traceStore.append({
+      traceId: "shared-trace",
+      name: "mine",
+      startTimeUnixNano: "2",
+      attributes: { policyId: "pol-mine", agentId: "a2" },
+    });
+    const platform = createToolPlatform({ traceStore });
+    const denied = await platform.invoke({
+      toolId: TOOL_IDS.TRACE_STORE,
+      traceId: "shared-trace",
+      policyId: "pol-mine",
+      consentScopes: ["zero_party"],
+      params: { op: "query", query: { by: "policyId", value: "pol-other" } },
+    });
+    expect(denied.ok).toBe(false);
+
+    const allowed = await platform.invoke({
+      toolId: TOOL_IDS.TRACE_STORE,
+      traceId: "shared-trace",
+      policyId: "pol-mine",
+      consentScopes: ["zero_party"],
+      params: { op: "query", query: { by: "traceId", value: "shared-trace" } },
+    });
+    expect(allowed.ok).toBe(true);
+    const rows = allowed.data as { attributes: { policyId: string } }[];
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((s) => s.attributes.policyId === "pol-mine")).toBe(true);
+    expect(rows.some((s) => s.attributes.policyId === "pol-other")).toBe(false);
+  });
+
   it("rejects settlement-critical stale oracle via hub", async () => {
     const hub = createOracleHub({ staleAfterSeconds: 60 });
     hub.register(

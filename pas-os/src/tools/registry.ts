@@ -1,7 +1,7 @@
 import { ConsentError, ToolError } from "./errors.js";
 import { createGtfsOracleAdapter } from "./gtfs-oracle.js";
 import { createOracleHub, type OracleHub } from "./oracle-hub.js";
-import { defaultTraceStore, type TraceStore } from "./trace-store.js";
+import { InMemoryTraceStore, type TraceStore } from "./trace-store.js";
 import type {
   GtfsOracleParams,
   GtfsOraclePayload,
@@ -23,21 +23,52 @@ export const TOOL_IDS = {
 const WEATHER_SCOPES_ANY = ["zero_party", "location_event"] as const;
 const GTFS_SCOPES_ANY = ["zero_party"] as const;
 
+function hasSystemScope(consentScopes: string[]): boolean {
+  return consentScopes.includes("system");
+}
+
 function assertAnyScope(
   toolId: string,
   requiredAny: readonly string[],
   consentScopes: string[],
 ): void {
-  const granted = new Set(consentScopes);
-  if (granted.has("system")) {
+  if (hasSystemScope(consentScopes)) {
     return;
   }
+  const granted = new Set(consentScopes);
   const satisfied = requiredAny.some((scope) => granted.has(scope));
   if (!satisfied) {
     throw new ConsentError(
       `Tool ${toolId} requires one of consent scopes: ${requiredAny.join(", ")}`,
     );
   }
+}
+
+function assertSystemScope(toolId: string, consentScopes: string[]): void {
+  if (!hasSystemScope(consentScopes)) {
+    throw new ConsentError(`Tool ${toolId} requires consent scope "system"`);
+  }
+}
+
+/** Apply the same consent rules as direct oracle tool IDs when proxying via oracle-hub. */
+function enforceFeedConsent(feedToolId: string, consentScopes: string[]): void {
+  switch (feedToolId) {
+    case TOOL_IDS.WEATHER_ORACLE:
+      assertAnyScope(feedToolId, WEATHER_SCOPES_ANY, consentScopes);
+      break;
+    case TOOL_IDS.GTFS_ORACLE:
+      assertAnyScope(feedToolId, GTFS_SCOPES_ANY, consentScopes);
+      break;
+    default:
+      assertSystemScope(TOOL_IDS.ORACLE_HUB, consentScopes);
+  }
+}
+
+function spanMatchesPolicy(
+  span: { attributes: Record<string, string | number | boolean> },
+  policyId: string,
+): boolean {
+  return String(span.attributes.policyId ?? "") === policyId;
 }
 
 export interface ToolPlatform {
@@ -53,7 +84,7 @@ export function createToolPlatform(options?: {
   traceStore?: TraceStore;
 }): ToolPlatform {
   const hub = options?.hub ?? createOracleHub();
-  const traceStore = options?.traceStore ?? defaultTraceStore;
+  const traceStore = options?.traceStore ?? new InMemoryTraceStore();
 
   hub.register(TOOL_IDS.WEATHER_ORACLE, createWeatherOracleAdapter());
   hub.register(TOOL_IDS.GTFS_ORACLE, createGtfsOracleAdapter());
@@ -132,6 +163,7 @@ export function createToolPlatform(options?: {
             feedParams: unknown;
             rejectStale?: boolean;
           };
+          enforceFeedConsent(inner.feedToolId, request.consentScopes);
           const snapshot = await hub.normalize(
             inner.feedToolId,
             inner.feedParams,
@@ -151,9 +183,15 @@ export function createToolPlatform(options?: {
             query?: { by: "traceId" | "policyId" | "agentId"; value: string };
           };
           if (op.op === "append" && op.span) {
+            assertSystemScope(TOOL_IDS.TRACE_STORE, request.consentScopes);
             const saved = traceStore.append({
               ...op.span,
-              traceId: op.span.traceId ?? request.traceId,
+              traceId: request.traceId,
+              attributes: {
+                ...op.span.attributes,
+                policyId: request.policyId ?? "",
+                agentId: request.agentId ?? "",
+              },
             });
             return {
               ok: true,
@@ -163,17 +201,34 @@ export function createToolPlatform(options?: {
             };
           }
           if (op.op === "query" && op.query) {
+            const isSystem = hasSystemScope(request.consentScopes);
             let rows;
-            switch (op.query.by) {
-              case "traceId":
-                rows = traceStore.queryByTraceId(op.query.value);
-                break;
-              case "policyId":
-                rows = traceStore.queryByPolicyId(op.query.value);
-                break;
-              case "agentId":
-                rows = traceStore.queryByAgentId(op.query.value);
-                break;
+            if (isSystem) {
+              switch (op.query.by) {
+                case "traceId":
+                  rows = traceStore.queryByTraceId(op.query.value);
+                  break;
+                case "policyId":
+                  rows = traceStore.queryByPolicyId(op.query.value);
+                  break;
+                case "agentId":
+                  rows = traceStore.queryByAgentId(op.query.value);
+                  break;
+              }
+            } else {
+              if (op.query.by !== "traceId" || op.query.value !== request.traceId) {
+                throw new ConsentError(
+                  "trace-store query limited to the caller traceId without system scope",
+                );
+              }
+              if (!request.policyId) {
+                throw new ConsentError(
+                  "trace-store query requires policyId on the invocation request",
+                );
+              }
+              rows = traceStore
+                .queryByTraceId(request.traceId)
+                .filter((span) => spanMatchesPolicy(span, request.policyId!));
             }
             return {
               ok: true,
