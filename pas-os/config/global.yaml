@@ -1,41 +1,16 @@
-# PAS_os global prevention parameters — _Parameters.md §1, §7, §8
-version: "1.0"
-
+# Derived from Project _Parameters.md §1 (global prevention parameters)
 prevention:
   information_value:
     min_score_to_nudge: 3
   nudge:
     cooldown_minutes: 60
-
 oracle:
   stale_after_seconds: 300
-
 settlement:
   max_latency_seconds: 60
-
 xai:
   cert:
     ttl_days: 365
-  min_pass_rate: 1.0
-
 consent:
   location_trip_window:
     max_hours: 18
-
-gamification:
-  renewal_discount_caps:
-    commute:
-      metric: on_time_streak_days
-      cap_percent: 15
-    weather:
-      metric: nudge_adherence_rate
-      cap_percent: 10
-    metaverse:
-      metric: scam_simulations_completed
-      reward: perk_credits
-
-ipid:
-  qr:
-    utm_campaign: product_slug
-  cert:
-    public_base_url: https://example.com/v1/xai/certs/

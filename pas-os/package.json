@@ -13,8 +13,9 @@
     "build:all": "npm run build:demo && npm run build",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
+    "demo:concert": "tsx demos/concert-weather/run-demo.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts && node --import tsx --test src/orchestrator/agents-runtime/skills/consent-gate.test.ts"
+    "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts && node --import tsx --test src/orchestrator/agents-runtime/skills/consent-gate.test.ts && node --import tsx --test demos/concert-weather/qr-flow.test.ts"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",

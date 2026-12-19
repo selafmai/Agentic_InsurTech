@@ -1,17 +1,37 @@
-# _Parameters.md §2 — weather / event (demo: concert)
-version: "1.0"
-product_id: weather-event
+# Derived from Project _Parameters.md §2 — weather / event (demo: concert)
+productId: weather-event
+demo: concert
 
 parametric_triggers:
   - id: WX_RAIN_1H
-    condition: Precip ≥ 4mm in 1h at venue geofence
-    payout: micro_pay_and_voucher_flag
+    condition:
+      metric: precip_mm_1h
+      op: gte
+      value: 4
+      geofence: venue
+    payout:
+      type: micro_pay
+      voucher_flag: true
+      perk: free_drink
   - id: WX_WIND_GUST
-    condition: Gust ≥ 50 km/h during event window
-    payout: micro_pay_and_safety_nudge
+    condition:
+      metric: wind_gust_kmh
+      op: gte
+      value: 50
+      window: event
+    payout:
+      type: micro_pay
+      voucher_flag: true
+      nudge: safety
   - id: WX_UV_HIGH
-    condition: UV index ≥ 8 for ≥ 30min
-    payout: shade_hydration_nudge_optional_micro_pay
+    condition:
+      metric: uv_index
+      op: gte
+      value: 8
+      duration_minutes: 30
+    payout:
+      type: micro_pay_tier_optional
+      nudge: shade_hydration
 
 zero_party_schema:
   required:
@@ -29,13 +49,19 @@ zero_party_schema:
 
 nudge_rules:
   - id: NUDGE_SETUP_RAIN
-    when: Forecast prob > 60% T-24h
-    action: Message secure cover / move gear
+    when: forecast_rain_prob_gt
+    value: 0.6
+    lead_hours: 24
+    action: secure_cover_move_gear
   - id: NUDGE_HYDRATION
-    when: UV_HIGH approaching
-    action: Hydration + shade
+    when: uv_high_approaching
+    action: hydration_shade
 
 xai_stress_vectors:
   - ORACLE_LAG
   - FALSE_TRIGGER
-  - CONCURRENT_RAIN_WIND
+  - concurrent_rain_wind
+
+gamification:
+  renewal_discount_cap_percent: 10
+  metric: nudge_adherence_rate
