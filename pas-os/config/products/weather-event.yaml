@@ -1,0 +1,41 @@
+# _Parameters.md §2 — weather / event (demo: concert)
+version: "1.0"
+product_id: weather-event
+
+parametric_triggers:
+  - id: WX_RAIN_1H
+    condition: Precip ≥ 4mm in 1h at venue geofence
+    payout: micro_pay_and_voucher_flag
+  - id: WX_WIND_GUST
+    condition: Gust ≥ 50 km/h during event window
+    payout: micro_pay_and_safety_nudge
+  - id: WX_UV_HIGH
+    condition: UV index ≥ 8 for ≥ 30min
+    payout: shade_hydration_nudge_optional_micro_pay
+
+zero_party_schema:
+  required:
+    - eventId
+    - venueLat
+    - venueLon
+    - windowStart
+    - windowEnd
+    - sensitivity
+    - backupIndoorPlan
+  sensitivity_enum:
+    - stage_rain
+    - tent_wind
+    - uv_skin
+
+nudge_rules:
+  - id: NUDGE_SETUP_RAIN
+    when: Forecast prob > 60% T-24h
+    action: Message secure cover / move gear
+  - id: NUDGE_HYDRATION
+    when: UV_HIGH approaching
+    action: Hydration + shade
+
+xai_stress_vectors:
+  - ORACLE_LAG
+  - FALSE_TRIGGER
+  - CONCURRENT_RAIN_WIND

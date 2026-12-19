@@ -1,0 +1,36 @@
+# _Parameters.md §3 — commute delay
+version: "1.0"
+product_id: commute-delay
+
+parametric_triggers:
+  - id: TRANSIT_DELAY
+    condition: Delay ≥ N minutes vs scheduled (GTFS)
+    payout: fixed_eur_amount
+    default_n_minutes:
+      peak: 15
+      off_peak: 20
+  - id: TRANSIT_CANCEL
+    condition: Trip cancelled
+    payout: higher_tier_payout
+
+zero_party_schema:
+  required:
+    - routeIds
+    - agencyId
+    - tripWindows
+    - meetingCriticality
+    - workMode
+  work_mode_enum:
+    - office
+    - home
+    - hybrid
+  meeting_criticality_range: [1, 5]
+
+fraud:
+  max_payout_per_day: 2
+  gps_checkpoint_optional: true
+
+xai_stress_vectors:
+  - CONSENT_REVOKE_MID_TRIP
+  - GTFS_FEED_GAP
+  - ZERO_PARTY_ROUTE_MISMATCH
