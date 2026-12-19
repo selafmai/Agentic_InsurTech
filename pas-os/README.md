@@ -1,14 +1,6 @@
 # PAS_os (ICaSS)
 
-API-first Insurance Certification-as-a-Service skeleton. Canonical specs live in `docs/`.
-
-## Phase 0 (scaffold)
-
-- TypeScript Node HTTP API
-- `GET /health`
-- OpenTelemetry bootstrap stub (`src/otel.ts`)
-- Module stubs: `orchestrator`, `data-core`, `xai`, `products`, `suptech`
-- Demo placeholder: `demos/concert-weather` (wired from repo root)
+API-first Insurance Company-as-a-Service. Canonical specs live in `docs/`.
 
 ## Run locally
 
@@ -19,3 +11,19 @@ npm run dev
 ```
 
 Default port: `PORT` env or `3000`.
+
+## Modules
+
+- **orchestrator** — agent runtime and supervisor handoffs
+- **data-core** — zero-party, consent, lineage stubs
+- **tools** — oracle-hub, weather, GTFS, trace-store (`src/tools/`)
+- **xai** — explainability and certification stubs
+- **products** — coverage modules
+- **demos/concert-weather** — parametric concert demo
+
+## Scripts
+
+```bash
+npm test
+npm run build
+```

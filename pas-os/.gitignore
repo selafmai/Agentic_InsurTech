@@ -3,3 +3,7 @@ dist/
 demo-web/dist/
 .env
 *.log
+tests/**/*.js
+tests/**/*.d.ts
+tests/**/*.map
+*.tsbuildinfo

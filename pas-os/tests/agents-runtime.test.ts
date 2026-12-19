@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { runDemoHappyPath } from "./runtime.js";
+import { runDemoHappyPath } from "../src/orchestrator/runtime.js";
 
 describe("agent runtime happy path", () => {
   it("propagates traceId across handoffs", async () => {

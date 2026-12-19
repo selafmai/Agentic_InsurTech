@@ -1,7 +1,7 @@
 {
   "name": "pas-os",
   "version": "0.1.0",
-  "description": "PAS_os API-first ICaSS skeleton",
+  "description": "PAS_os API-first ICaSS",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,8 +11,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "npm run typecheck"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run && node --import tsx --test tests/agents-runtime.test.ts"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",
@@ -26,6 +26,7 @@
     "@types/express": "^4.17.21",
     "@types/node": "^22.10.2",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }
