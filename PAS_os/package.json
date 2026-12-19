@@ -1,0 +1,17 @@
+{
+  "name": "pas-os",
+  "version": "0.0.1",
+  "private": true,
+  "description": "PAS_os ICaSS — API-first prevention-as-a-service platform",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
