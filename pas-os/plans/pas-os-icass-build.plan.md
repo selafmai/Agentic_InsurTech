@@ -31,7 +31,7 @@ todos:
     status: in_progress
   - id: products-remaining
     content: Add commute, inheritance, metaverse, meteor product agents + parameters
-    status: in_progress
+    status: completed
   - id: iot-bridge
     content: Optional IoT ingest per _IoT.md (venue station + consent scopes)
     status: completed

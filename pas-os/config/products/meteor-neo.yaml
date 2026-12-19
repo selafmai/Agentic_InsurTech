@@ -6,7 +6,7 @@ parametric_triggers:
   - id: NEO_ALERT_TIER
     condition: Official alert level ≥ configured tier
     payout: compassionate_benefit
-  marketing_note: Marketing copy must pass risk-communication skill review
+    marketing_note: Marketing copy must pass risk-communication skill review
 
 zero_party_schema:
   required:

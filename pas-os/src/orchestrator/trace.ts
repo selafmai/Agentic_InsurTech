@@ -7,7 +7,10 @@ export function createTraceId(): string {
 }
 
 export function createHandoff(
-  partial: Pick<AgentHandoff, "policyId" | "phase" | "consentScopes" | "zeroPartySnapshotHash"> &
+  partial: Pick<
+    AgentHandoff,
+    "policyId" | "phase" | "consentScopes" | "zeroPartySnapshotHash"
+  > &
     Partial<Pick<AgentHandoff, "traceId" | "payload">>,
 ): AgentHandoff {
   return {

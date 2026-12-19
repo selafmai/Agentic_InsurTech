@@ -7,16 +7,18 @@ export const settlementParametric: AgentStub = {
   async run(handoff, ctx) {
     ctx.trail.push(handoff);
 
-    const settled = withPayload(advancePhase(handoff, "P6"), {
+    const settled = withPayload(advancePhase(handoff, "P7"), {
       settlement: {
         status: "watching",
-        oracleHubRef: "stub-oracle-hub",
-        payout: null,
+        oracleHub: "stub",
+        payoutEligible: false,
       },
     });
 
     return {
-      handoff: settled,
+      handoff: withPayload(advancePhase(settled, "P8"), {
+        settlement: { status: "cycle_complete", latencyMs: 0 },
+      }),
       decision: { reasonCodes: ["parametric_watch_armed"] },
     };
   },
