@@ -1,0 +1,19 @@
+{
+  "name": "@pas-os/icass",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "demo:concert": "tsx demos/concert-weather/run-demo.ts",
+    "test": "tsx --test demos/concert-weather/**/*.test.ts src/**/*.test.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
