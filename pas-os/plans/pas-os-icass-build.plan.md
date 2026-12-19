@@ -34,7 +34,7 @@ todos:
     status: in_progress
   - id: iot-bridge
     content: Optional IoT ingest per _IoT.md (venue station + consent scopes)
-    status: in_progress
+    status: completed
   - id: suptech
     content: Regulator export module and material-change feed from XAI
     status: in_progress

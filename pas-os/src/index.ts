@@ -4,6 +4,8 @@ import { orchestratorRouter } from "./orchestrator/index.js";
 import { dataCoreRouter } from "./data-core/index.js";
 import { xaiRouter } from "./xai/index.js";
 import { productsRouter } from "./products/index.js";
+import { consentRouter } from "./consent/router.js";
+import { iotRouter } from "./iot/index.js";
 
 initOtel();
 
@@ -16,12 +18,14 @@ app.get("/health", (_req, res) => {
   res.json({
     status: "ok",
     service: "pas-os",
-    phase: 0,
-    modules: ["orchestrator", "data-core", "xai", "products"],
+    phase: 9,
+    modules: ["orchestrator", "data-core", "consent", "iot", "xai", "products"],
   });
 });
 
 app.use("/v1/orchestrator", orchestratorRouter);
+app.use("/v1/consent", consentRouter);
+app.use("/v1/iot", iotRouter);
 app.use("/v1/data-core", dataCoreRouter);
 app.use("/v1/xai", xaiRouter);
 app.use("/v1/products", productsRouter);

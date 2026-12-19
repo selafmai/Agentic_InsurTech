@@ -134,6 +134,13 @@
 
 See `_IoT.md` — devices register as optional tools `iot-*` with explicit consent scopes.
 
+### `iot-venue-station-ingest`
+
+- **Consent:** `iot_optional:venue_station` (active grant on `policyId`)
+- **HTTP:** `POST /v1/iot/venue-station/ingest` (gateway may terminate mTLS upstream)
+- **Body:** `policyId`, `stationId`, `eventId`, `observedAt`, `readings` (rain/wind), `calibration` (oracle offset logged)
+- **Lineage:** `data-core` enrichment events with `source: iot`; `settlementEligible: false` unless product cert enables `IOT_RAIN_CONFIRM`
+
 ---
 
 ## 9. Environment variables (implementation)
