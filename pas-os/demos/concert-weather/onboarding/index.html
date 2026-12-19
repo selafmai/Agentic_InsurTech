@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concert weather cover — onboarding</title>
+  </head>
+  <body>
+    <header>
+      <h1>Concert weather parametric cover</h1>
+      <p id="intro">
+        Scan your ticket QR to declare your event window and sensitivity preferences.
+      </p>
+    </header>
+    <main>
+      <form id="onboarding-form" aria-labelledby="onboarding-heading">
+        <h2 id="onboarding-heading">Zero-party declaration</h2>
+
+        <label for="event-id">Event ID</label>
+        <input
+          id="event-id"
+          name="eventId"
+          type="text"
+          autocomplete="off"
+          required
+          aria-required="true"
+        />
+
+        <fieldset>
+          <legend>Rain sensitivity</legend>
+          <label for="sensitivity">
+            <input id="sensitivity" name="sensitivity" type="radio" value="stage_rain" checked />
+            Stage / gear rain exposure
+          </label>
+        </fieldset>
+
+        <label for="backup-plan">
+          <input id="backup-plan" name="backupIndoorPlan" type="checkbox" />
+          I have a backup indoor plan
+        </label>
+
+        <p id="consent-hint">
+          Location enrichment runs only if you grant the location scope on the next step.
+        </p>
+
+        <button type="submit">Continue to consent</button>
+      </form>
+    </main>
+    <footer>
+      <p>
+        <a href="/v1/xai/certs/demo">View XAI certification</a>
+      </p>
+    </footer>
+  </body>
+</html>
