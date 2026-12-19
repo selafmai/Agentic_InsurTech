@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PAS_os — Insur.Cap integration demo</title>
+    <meta
+      name="description"
+      content="Validate concert parametric flow, REST APIs, and XAI trace viewer for PAS_os ICaSS."
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">IC</span>
+        <div>
+          <p class="brand-eyebrow">Insur.Cap</p>
+          <h1 class="brand-title">PAS_os integration demo</h1>
+        </div>
+      </div>
+      <p class="tagline">Prevention-as-a-Service · parametric · XAI-certified agents</p>
+    </header>
+    <nav class="tabs" aria-label="Demo sections">
+      <button type="button" class="tab is-active" data-panel="concert" aria-controls="panel-concert">
+        Concert validation
+      </button>
+      <button type="button" class="tab" data-panel="api" aria-controls="panel-api">API explorer</button>
+      <button type="button" class="tab" data-panel="xai" aria-controls="panel-xai">XAI viewer</button>
+    </nav>
+    <main id="main">
+      <section id="panel-concert" class="panel is-visible" aria-labelledby="concert-heading">
+        <h2 id="concert-heading">Concert QR parametric flow</h2>
+        <p class="lede">
+          Simulate ticket QR ingest, zero-party declarations, consent scopes, and a weather trigger that
+          issues a drink voucher.
+        </p>
+        <form id="concert-form" class="stack">
+          <fieldset>
+            <legend>Zero-party &amp; consent</legend>
+            <label for="precip">Simulated precip (mm / 1h)</label>
+            <input id="precip" name="precip" type="number" min="0" step="0.1" value="5.2" required />
+            <label for="rain-prob">Forecast rain probability (0–1)</label>
+            <input id="rain-prob" name="rainProb" type="number" min="0" max="1" step="0.01" value="0.72" />
+            <div class="checkbox-row">
+              <input id="consent-location" type="checkbox" checked />
+              <label for="consent-location">Consent: location_event</label>
+            </div>
+            <div class="checkbox-row">
+              <input id="consent-zero" type="checkbox" checked />
+              <label for="consent-zero">Consent: zero_party</label>
+            </div>
+            <div class="checkbox-row">
+              <input id="consent-payout" type="checkbox" checked />
+              <label for="consent-payout">Consent: payout:voucher</label>
+            </div>
+          </fieldset>
+          <button type="submit" class="primary">Run QR → parametric payout</button>
+        </form>
+        <div class="trace-banner" aria-live="polite">
+          <span class="label">traceId</span>
+          <code id="concert-trace">—</code>
+        </div>
+        <pre id="concert-output" class="output" tabindex="0" aria-label="Concert flow JSON result"></pre>
+      </section>
+
+      <section id="panel-api" class="panel" hidden aria-labelledby="api-heading">
+        <h2 id="api-heading">API explorer</h2>
+        <p class="lede">Call key REST stubs from PRD §8.3. Responses include <code>x-trace-id</code>.</p>
+        <div class="api-grid">
+          <button type="button" class="secondary" data-api="GET /health">GET /health</button>
+          <button type="button" class="secondary" data-api="POST /v1/zero-party">POST /v1/zero-party</button>
+          <button type="button" class="secondary" data-api="POST /v1/consent">POST /v1/consent</button>
+          <button type="button" class="secondary" data-api="GET /v1/parametric/triggers/demo-policy">
+            GET parametric triggers
+          </button>
+          <button type="button" class="secondary" data-api="POST /v1/parametric/payouts">POST parametric payout</button>
+          <button type="button" class="secondary" data-api="GET /v1/orchestrator/status">
+            GET orchestrator status
+          </button>
+        </div>
+        <div class="trace-banner" aria-live="polite">
+          <span class="label">traceId</span>
+          <code id="api-trace">—</code>
+        </div>
+        <pre id="api-output" class="output" tabindex="0" aria-label="API response JSON"></pre>
+      </section>
+
+      <section id="panel-xai" class="panel" hidden aria-labelledby="xai-heading">
+        <h2 id="xai-heading">XAI decision record</h2>
+        <p class="lede">Enter a traceId from concert or API calls to load spans and decision metadata.</p>
+        <form id="xai-form" class="stack row-form">
+          <label for="trace-input">traceId</label>
+          <input id="trace-input" name="traceId" type="text" autocomplete="off" placeholder="UUID" required />
+          <button type="submit" class="primary">Load trace</button>
+        </form>
+        <p>
+          <a id="cert-link" href="#" hidden>Open public cert stub (JSON)</a>
+        </p>
+        <pre id="xai-output" class="output" tabindex="0" aria-label="XAI trace JSON"></pre>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>PAS_os ICaSS — integration branch demo. Sample oracles; not production advice.</p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

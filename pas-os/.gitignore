@@ -1,0 +1,10 @@
+node_modules/
+dist/
+demo-web/dist/
+public/
+.env
+*.log
+tests/**/*.js
+tests/**/*.d.ts
+tests/**/*.map
+*.tsbuildinfo

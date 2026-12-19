@@ -1,0 +1,17 @@
+# Mirrors _Parameters.md global keys (gitops source for runtime).
+prevention:
+  information_value:
+    min_score_to_nudge: 3
+  nudge:
+    cooldown_minutes: 60
+oracle:
+  stale_after_seconds: 300
+settlement:
+  max_latency_seconds: 60
+xai:
+  cert:
+    ttl_days: 365
+  min_pass_rate: 1.0
+consent:
+  location_trip_window:
+    max_hours: 18

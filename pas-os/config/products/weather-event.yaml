@@ -1,0 +1,69 @@
+# Derived from Project _Parameters.md §2 — weather / event (demo: concert)
+version: "1.0"
+product_id: weather-event
+productId: weather-event
+demo: concert
+
+parametric_triggers:
+  - id: WX_RAIN_1H
+    condition:
+      metric: precip_mm_1h
+      op: gte
+      value: 4
+      geofence: venue
+    payout:
+      type: micro_pay
+      voucher_flag: true
+      perk: free_drink
+  - id: WX_WIND_GUST
+    condition:
+      metric: wind_gust_kmh
+      op: gte
+      value: 50
+      window: event
+    payout:
+      type: micro_pay
+      voucher_flag: true
+      nudge: safety
+  - id: WX_UV_HIGH
+    condition:
+      metric: uv_index
+      op: gte
+      value: 8
+      duration_minutes: 30
+    payout:
+      type: micro_pay_tier_optional
+      nudge: shade_hydration
+
+zero_party_schema:
+  required:
+    - eventId
+    - venueLat
+    - venueLon
+    - windowStart
+    - windowEnd
+    - sensitivity
+    - backupIndoorPlan
+  sensitivity_enum:
+    - stage_rain
+    - tent_wind
+    - uv_skin
+
+nudge_rules:
+  - id: NUDGE_SETUP_RAIN
+    when: forecast_rain_prob_gt
+    value: 0.6
+    lead_hours: 24
+    action: secure_cover_move_gear
+  - id: NUDGE_HYDRATION
+    when: uv_high_approaching
+    action: hydration_shade
+
+xai_stress_vectors:
+  - ORACLE_LAG
+  - FALSE_TRIGGER
+  - concurrent_rain_wind
+
+gamification:
+  renewal_discount_cap_percent: 10
+  metric: nudge_adherence_rate
