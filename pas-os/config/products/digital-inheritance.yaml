@@ -1,0 +1,25 @@
+# _Parameters.md §4 — digital inheritance
+version: "1.0"
+product_id: digital-inheritance
+
+parametric_triggers:
+  - id: INHERITANCE_VERIFIED
+    condition: Death cert verified + waiting period
+    payout: service_bundle_credit
+
+zero_party_schema:
+  required:
+    - platforms
+    - assetTypes
+    - beneficiaries
+    - executorContact
+  notes: No raw passwords — location hints only (has_mfa, recovery_path)
+
+prevention_checklist_phases:
+  - inventory_completeness_score
+  - executor_rehearsal_invitation
+  - mfa_escrow_readiness
+
+xai_stress_vectors:
+  - PII_LEAK_IN_TRACE
+  - CONFLICTING_BENEFICIARIES
