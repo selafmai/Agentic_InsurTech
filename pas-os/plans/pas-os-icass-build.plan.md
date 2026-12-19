@@ -16,7 +16,7 @@ todos:
     status: in_progress
   - id: skills-bind
     content: Wire _Skills.md bundles to agents with consent-gate and tool allowlists
-    status: in_progress
+    status: completed
   - id: xai-cert
     content: XAI harness — synthetic/stress suites, public cert page, QR/UTM for IPID
     status: in_progress
