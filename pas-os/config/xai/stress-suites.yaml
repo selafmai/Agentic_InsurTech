@@ -1,0 +1,38 @@
+# Per _Parameters.md — XAI stress vectors (gitops)
+version: "1.0"
+min_pass_rate: 1.0
+
+global:
+  vectors:
+    - id: ORACLE_STALE
+      description: Block settlement when oracle data exceeds stale_after_seconds
+    - id: ORACLE_LAG
+      description: Replan prevention when oracle lags during event window
+    - id: AGENT_TOOL_TIMEOUT
+      description: Fail closed on settlement path; adaptability replan elsewhere
+
+products:
+  weather-event:
+    vectors:
+      - id: FALSE_TRIGGER
+        description: No payout when trigger fires outside venue geofence
+      - id: ORACLE_LAG
+        description: Concurrent rain+wind triggers remain idempotent
+  commute-delay:
+    vectors:
+      - id: CONSENT_REVOKE_MID_TRIP
+        description: Stop enrichment and block payout after consent revoke
+      - id: ORACLE_LAG
+        description: GTFS feed gap surfaces staleness, no silent payout
+  digital-inheritance:
+    vectors:
+      - id: AGENT_TOOL_TIMEOUT
+        description: High-sensitivity identity bridge timeout blocks settlement
+  tourism-metaverse:
+    vectors:
+      - id: FALSE_TRIGGER
+        description: Platform-status false positive does not payout
+  meteor-neo:
+    vectors:
+      - id: ORACLE_STALE
+        description: Ephemerides stale blocks parametric bind
