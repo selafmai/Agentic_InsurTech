@@ -4,7 +4,7 @@ overview: Implement PAS_os as an API-first ICaSS app using PRD and agent artifac
 todos:
   - id: scaffold
     content: Scaffold monorepo/API-first ICaSS skeleton (data-core, consent, orchestrator stubs, OpenTelemetry)
-    status: in_progress
+    status: completed
   - id: config
     content: Load versioned product config from _Parameters.md schemas (YAML/gitops)
     status: completed
@@ -13,7 +13,7 @@ todos:
     status: in_progress
   - id: agents-runtime
     content: Agent runtime per _Agents.md (supervisor, product-weather-event, prevention, settlement, xai-auditor)
-    status: in_progress
+    status: completed
   - id: skills-bind
     content: Wire _Skills.md bundles to agents with consent-gate and tool allowlists
     status: in_progress
@@ -31,7 +31,7 @@ todos:
     status: in_progress
   - id: products-remaining
     content: Add commute, inheritance, metaverse, meteor product agents + parameters
-    status: completed
+    status: in_progress
   - id: iot-bridge
     content: Optional IoT ingest per _IoT.md (venue station + consent scopes)
     status: in_progress

@@ -1,12 +1,23 @@
-import { Router } from "express";
+export type {
+  MaterialAgentChange,
+  MaterialChangeType,
+  SolvencyHookPayload,
+  SupTechExportBundle,
+  SupTechExportParams,
+  ToolInvocationContext,
+} from "./types.js";
 
-/** Regulator export module — stub until suptech branch merge */
-export function suptechExportStub(): { enabled: boolean } {
-  return { enabled: false };
-}
+export {
+  exportSupTechBundle,
+  invokeSuptechExport,
+} from "./suptech-export.js";
 
-export const suptechRouter = Router();
+export {
+  listMaterialChanges,
+  recordMaterialChangeFromXai,
+} from "./material-change-feed.js";
 
-suptechRouter.get("/status", (_req, res) => {
-  res.json({ module: "suptech", ready: false, ...suptechExportStub() });
-});
+export { buildSolvencyHooks } from "./solvency-export.js";
+
+export { handleSupTechRoute } from "./routes.js";
+export type { HttpStubRequest, HttpStubResponse } from "./routes.js";

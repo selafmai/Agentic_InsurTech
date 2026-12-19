@@ -12,7 +12,7 @@ import { orchestratorRouter } from "./orchestrator/index.js";
 import { dataCoreRouter } from "./data-core/index.js";
 import { xaiRouter } from "./xai/index.js";
 import { productsRouter } from "./products/index.js";
-import { suptechRouter } from "./suptech/index.js";
+import { suptechRouter } from "./suptech/router-express.js";
 import { iotRouter } from "./iot/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
