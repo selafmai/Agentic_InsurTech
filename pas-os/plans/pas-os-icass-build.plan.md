@@ -19,7 +19,7 @@ todos:
     status: in_progress
   - id: xai-cert
     content: XAI harness — synthetic/stress suites, public cert page, QR/UTM for IPID
-    status: in_progress
+    status: completed
   - id: demo-concert
     content: End-to-end concert QR demo (onboarding, nudges, parametric drink voucher)
     status: in_progress
