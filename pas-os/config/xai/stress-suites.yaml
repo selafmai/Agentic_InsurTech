@@ -1,0 +1,33 @@
+# XAI stress suite registry — _Parameters.md per-product vectors + §8
+version: "1.0"
+
+min_pass_rate_ref: global.xai.min_pass_rate
+
+suites:
+  weather-event:
+    product_config: products/weather-event.yaml
+    vectors:
+      - ORACLE_LAG
+      - FALSE_TRIGGER
+      - CONCURRENT_RAIN_WIND
+  commute-delay:
+    product_config: products/commute-delay.yaml
+    vectors:
+      - CONSENT_REVOKE_MID_TRIP
+      - GTFS_FEED_GAP
+      - ZERO_PARTY_ROUTE_MISMATCH
+  digital-inheritance:
+    product_config: products/digital-inheritance.yaml
+    vectors:
+      - PII_LEAK_IN_TRACE
+      - CONFLICTING_BENEFICIARIES
+  tourism-metaverse:
+    product_config: products/tourism-metaverse.yaml
+    vectors:
+      - AGENT_TOOL_LOOP_SCAM_RAG
+      - FALSE_PLATFORM_OUTAGE_RECOVERY
+  meteor-neo:
+    product_config: products/meteor-neo.yaml
+    vectors:
+      - SCENARIO_TABLES_ON_CERT
+      - EPHEMERIDES_API_OUTAGE
